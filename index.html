@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Invisible Pet Rescue — Zero-Cost AI Shelter Fundraiser</title>
+  <meta name="description" content="Client-side AI fundraiser targeting high-risk long-stay shelter pets at $0.00 operating cost per 1,000 MAU." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">🐾</span>
+        <span>Invisible Pet Rescue</span>
+      </div>
+      <span class="cost-pill" id="engineStatus">$0.00 / 1K MAU · In-Browser AI</span>
+    </div>
+  </header>
+
+  <div class="disclosure">
+    Sandbox demo for <strong>PetFinder.my - AI Fur Good</strong>: uses synthetic pet profiles modeled on Kaggle starter schemas &amp; simulated payments (zero live scraping, zero real charges).
+  </div>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <h1>Fund the pets shelters almost stop seeing.</h1>
+        <p>Instead of spreading donations randomly, our lightweight browser ML flags pets at high risk of waiting 100+ days unadopted, diagnoses photo bottlenecks, and turns every RM 25 into a targeted boost.</p>
+        <div class="chip-group">
+          <span class="chip active" style="cursor:default">Main Track</span>
+          <span class="chip" style="cursor:default">Budget Deployment Award</span>
+          <span class="chip" style="cursor:default">&lt;1 ms Inference</span>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-box">
+          <div class="stat-val" id="statRaised">RM 0</div>
+          <div class="stat-lbl">Sandbox Raised</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="statHighRisk">0</div>
+          <div class="stat-lbl">High-Risk Pets</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">$0.00</div>
+          <div class="stat-lbl">Server / 1K MAU</div>
+        </div>
+      </div>
+    </section>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="feed">🐶 Rescue Feed</button>
+      <button class="tab-btn" data-tab="lab">🧪 Shelter AI Lab</button>
+      <button class="tab-btn" data-tab="trust">🛡️ Trust &amp; Cost</button>
+    </nav>
+
+    <!-- TAB 1: RESCUE FEED -->
+    <section id="tab-feed" class="panel active">
+      <div class="filter-row">
+        <div class="chip-group" id="speciesFilters">
+          <button class="chip active" data-filter="all">All Pets</button>
+          <button class="chip" data-filter="high">High Risk (50%+)</button>
+          <button class="chip" data-filter="dog">Dogs</button>
+          <button class="chip" data-filter="cat">Cats</button>
+        </div>
+        <button class="btn btn-outline" id="resetDemoBtn">Reset Sandbox</button>
+      </div>
+      <div class="pet-grid" id="petGrid"></div>
+    </section>
+
+    <!-- TAB 2: SHELTER AI LAB -->
+    <section id="tab-lab" class="panel">
+      <div class="two-col">
+        <div class="card">
+          <h2>Listing &amp; Photo Diagnostic</h2>
+          <p class="lead">Runs live calibrated logistic &amp; ridge weights directly in JavaScript inside your browser. Zero API calls.</p>
+          <div class="form-grid">
+            <div class="field">
+              <label>Species</label>
+              <select id="labSpecies">
+                <option value="1">Dog</option>
+                <option value="2">Cat</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Age (months) <span id="labAgeVal">24</span></label>
+              <input type="range" id="labAge" min="1" max="144" value="24" />
+            </div>
+            <div class="field">
+              <label>Photo Count <span id="labPhotoVal">1</span></label>
+              <input type="range" id="labPhoto" min="0" max="10" value="1" />
+            </div>
+            <div class="field">
+              <label>Description Words <span id="labDescVal">12</span></label>
+              <input type="range" id="labDesc" min="0" max="180" value="12" />
+            </div>
+            <div class="field">
+              <label>Adoption Fee (RM) <span id="labFeeVal">50</span></label>
+              <input type="range" id="labFee" min="0" max="400" step="10" value="50" />
+            </div>
+            <div class="field">
+              <label>Size (1=S, 2=M, 3=L)</label>
+              <select id="labSize">
+                <option value="1">Small</option>
+                <option value="2" selected>Medium</option>
+                <option value="3">Large</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="toggle-grid">
+            <label class="toggle"><input type="checkbox" id="labMixed" checked /> Mixed Breed</label>
+            <label class="toggle"><input type="checkbox" id="labVaccinated" /> Vaccinated</label>
+            <label class="toggle"><input type="checkbox" id="labSterilized" /> Sterilized</label>
+            <label class="toggle"><input type="checkbox" id="labVideo" /> Has Video</label>
+            <label class="toggle"><input type="checkbox" id="labInjury" /> Minor/Serious Injury</label>
+            <label class="toggle"><input type="checkbox" id="labNamed" checked /> Has Name</label>
+          </div>
+
+          <h2 style="margin-top:18px">Pawpularity 12 Photo Flags</h2>
+          <p class="lead">Toggle attributes observed in the pet's main profile photo.</p>
+          <div class="toggle-grid" id="pawFlagsGrid"></div>
+        </div>
+
+        <div class="card">
+          <div class="score-hero">
+            <div class="score-sub">Predicted 100+ Day Long-Stay Risk</div>
+            <div class="score-num" id="labRiskNum">--%</div>
+            <div class="score-sub" id="labRiskTier">Calculating...</div>
+          </div>
+          <div class="goal-box" style="margin-bottom:14px">
+            <div class="goal-top">
+              <span>Est. Photo Pawpularity</span>
+              <span id="labPawScore">-- / 100</span>
+            </div>
+            <div class="progress"><div id="labPawBar" style="width:40%"></div></div>
+            <div class="goal-meta" id="labGoalRec">Recommended micro-goal: --</div>
+          </div>
+          <h2 style="font-size:0.98rem">Top Actionable Fixes</h2>
+          <div class="fix-list" id="labFixes"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: TRUST & COST -->
+    <section id="tab-trust" class="panel">
+      <div class="two-col">
+        <div class="card">
+          <h2>Anti-Spam &amp; Bot Donation Guard</h2>
+          <p class="lead">Protects shelters from automated card-testing spam and wasted payment fees at $0 SaaS cost.</p>
+          <div class="toggle-grid">
+            <label class="toggle"><input type="checkbox" id="gHoneypot" /> Hidden honeypot filled</label>
+            <label class="toggle"><input type="checkbox" id="gDisposable" /> Disposable email domain</label>
+            <label class="toggle"><input type="checkbox" id="gDuplicate" /> Duplicate tx hash</label>
+            <label class="toggle"><input type="checkbox" id="gFast" /> Checkout under 2 sec</label>
+          </div>
+          <div class="form-grid" style="margin-top:12px">
+            <div class="field">
+              <label>IP Tx / Min <span id="gVelVal">1</span></label>
+              <input type="range" id="gVel" min="1" max="25" value="1" />
+            </div>
+            <div class="field">
+              <label>Amount (RM)</label>
+              <input type="number" id="gAmt" min="0" max="10000" value="25" />
+            </div>
+          </div>
+          <div id="guardOutput" class="guard-result guard-allow"></div>
+        </div>
+
+        <div class="card">
+          <h2>Operating Cost per 1,000 MAU</h2>
+          <p class="lead">Built specifically for the Budget Deployment Award.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Component</th><th>Typical Stack</th><th>Ours</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Frontend Hosting</td><td>$20 / mo</td><td><strong>$0.00</strong></td></tr>
+                <tr><td>ML Inference API</td><td>$45–$180 / mo</td><td><strong>$0.00</strong></td></tr>
+                <tr><td>Database / Auth</td><td>$25 / mo</td><td><strong>$0.00</strong></td></tr>
+                <tr><td>Bot Guard SaaS</td><td>$15 / mo</td><td><strong>$0.00</strong></td></tr>
+                <tr><td><strong>Total / 1K MAU</strong></td><td><strong>$105–$240</strong></td><td><strong>$0.00</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="lead" style="margin-top:12px;margin-bottom:0">
+            At a conservative 2.5% donor conversion and RM 35 average gift, 1,000 MAU generates ~RM 875 gross with <strong>~97%+ net retained</strong> (minus standard payment gateway fee only).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      Invisible Pet Rescue · Open-source MIT · Zero paid APIs · Built for PetFinder.my - AI Fur Good (Kaggle 2026–2027)
+    </footer>
+  </main>
+
+  <div class="modal-backdrop" id="shareModal">
+    <div class="modal">
+      <h2 style="margin:0;color:var(--teal);font-size:1.1rem">Shareable Fundraiser Card</h2>
+      <p style="margin:4px 0 0;font-size:0.8rem;color:var(--muted)">Ready for WhatsApp Status or Instagram Stories</p>
+      <canvas id="shareCanvas" width="720" height="900"></canvas>
+      <div class="card-actions">
+        <a id="downloadCardLink" class="btn btn-primary" download="fundraiser-card.png" style="text-decoration:none;display:grid;place-items:center">Download PNG</a>
+        <a id="whatsappShareLink" class="btn btn-coral" target="_blank" rel="noopener" style="text-decoration:none;display:grid;place-items:center">Share WhatsApp</a>
+      </div>
+      <button class="btn btn-outline" id="closeModalBtn" style="width:100%;margin-top:8px">Close</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
