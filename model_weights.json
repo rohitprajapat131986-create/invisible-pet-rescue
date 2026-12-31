@@ -1,0 +1,177 @@
+{
+  "meta": {
+    "project": "Invisible Pet Rescue",
+    "competition": "PetFinder.my - AI Fur Good",
+    "export_version": "1.0-starter-prior",
+    "status": "Replace with freshly exported model_weights.json from invisible_pet_rescue_kaggle.ipynb after running on Kaggle datasets.",
+    "adoption_base_rate": 0.28
+  },
+  "adoption_model": {
+    "type": "standardized_logistic_regression",
+    "intercept": -0.92,
+    "features": [
+      {
+        "name": "is_dog",
+        "mean": 0.54,
+        "scale": 0.5,
+        "coef": 0.16
+      },
+      {
+        "name": "age_months",
+        "mean": 10.5,
+        "scale": 18.0,
+        "coef": 0.14
+      },
+      {
+        "name": "log_age",
+        "mean": 1.85,
+        "scale": 1.05,
+        "coef": 0.34
+      },
+      {
+        "name": "is_senior",
+        "mean": 0.09,
+        "scale": 0.29,
+        "coef": 0.22
+      },
+      {
+        "name": "is_mixed_breed",
+        "mean": 0.65,
+        "scale": 0.48,
+        "coef": 0.28
+      },
+      {
+        "name": "is_male",
+        "mean": 0.37,
+        "scale": 0.48,
+        "coef": -0.05
+      },
+      {
+        "name": "is_group_gender",
+        "mean": 0.14,
+        "scale": 0.35,
+        "coef": 0.18
+      },
+      {
+        "name": "color_count",
+        "mean": 1.85,
+        "scale": 0.78,
+        "coef": -0.06
+      },
+      {
+        "name": "maturity_size",
+        "mean": 1.86,
+        "scale": 0.55,
+        "coef": 0.12
+      },
+      {
+        "name": "fur_length",
+        "mean": 1.46,
+        "scale": 0.6,
+        "coef": -0.14
+      },
+      {
+        "name": "is_vaccinated",
+        "mean": 0.39,
+        "scale": 0.49,
+        "coef": -0.18
+      },
+      {
+        "name": "is_dewormed",
+        "mean": 0.55,
+        "scale": 0.5,
+        "coef": -0.12
+      },
+      {
+        "name": "is_sterilized",
+        "mean": 0.21,
+        "scale": 0.41,
+        "coef": -0.24
+      },
+      {
+        "name": "has_injury",
+        "mean": 0.03,
+        "scale": 0.17,
+        "coef": 0.21
+      },
+      {
+        "name": "quantity",
+        "mean": 1.58,
+        "scale": 1.46,
+        "coef": 0.15
+      },
+      {
+        "name": "log_fee",
+        "mean": 0.9,
+        "scale": 1.82,
+        "coef": 0.08
+      },
+      {
+        "name": "has_fee",
+        "mean": 0.16,
+        "scale": 0.37,
+        "coef": 0.06
+      },
+      {
+        "name": "has_video",
+        "mean": 0.04,
+        "scale": 0.2,
+        "coef": -0.22
+      },
+      {
+        "name": "photo_amt",
+        "mean": 3.89,
+        "scale": 3.49,
+        "coef": -0.25
+      },
+      {
+        "name": "low_photos",
+        "mean": 0.26,
+        "scale": 0.44,
+        "coef": 0.29
+      },
+      {
+        "name": "has_name",
+        "mean": 0.91,
+        "scale": 0.29,
+        "coef": -0.19
+      },
+      {
+        "name": "desc_words",
+        "mean": 58.0,
+        "scale": 65.0,
+        "coef": -0.1
+      },
+      {
+        "name": "log_desc_words",
+        "mean": 3.55,
+        "scale": 1.15,
+        "coef": -0.23
+      },
+      {
+        "name": "short_desc",
+        "mean": 0.18,
+        "scale": 0.38,
+        "coef": 0.21
+      }
+    ]
+  },
+  "pawpularity_model": {
+    "type": "ridge_regression",
+    "intercept": 36.2,
+    "weights": {
+      "Focus": 2.4,
+      "Eyes": 2.8,
+      "Face": 1.9,
+      "Near": 2.1,
+      "Action": 1.1,
+      "Accessory": 1.4,
+      "Group": 0.8,
+      "Collage": -2.2,
+      "Human": 0.9,
+      "Occlusion": -3.1,
+      "Info": -2.5,
+      "Blur": -4.6
+    }
+  }
+}
